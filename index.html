@@ -304,7 +304,7 @@
             color: #fff;
         }
 
-        /* نافذة الشام كاش المنبثقة */
+        /* النوافذ المنبثقة */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -326,7 +326,7 @@
             border: 1px solid var(--card-border);
             border-radius: 24px;
             padding: 24px;
-            max-width: 380px;
+            max-width: 390px;
             width: 100%;
             text-align: center;
             position: relative;
@@ -384,6 +384,37 @@
             margin-bottom: 12px;
         }
 
+        /* تنسيق تفاصيل الموقع */
+        .address-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: right;
+            margin-bottom: 16px;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        .address-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .address-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .address-row i {
+            color: #fbbf24;
+            margin-top: 5px;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
         .modal-actions {
             display: flex;
             flex-direction: column;
@@ -394,7 +425,7 @@
             background: rgba(255, 255, 255, 0.08);
             color: #fff;
             border: 1px solid rgba(245, 158, 11, 0.45);
-            padding: 10px 20px;
+            padding: 11px 20px;
             border-radius: 12px;
             font-weight: 700;
             font-size: 14px;
@@ -416,12 +447,17 @@
             background: var(--gold-gradient);
             color: #fff;
             border: none;
-            padding: 10px 20px;
+            padding: 11px 20px;
             border-radius: 12px;
             font-weight: 700;
             font-size: 14px;
             cursor: pointer;
             width: 100%;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             transition: opacity 0.2s;
         }
 
@@ -512,17 +548,17 @@
                 <i class="fas fa-chevron-left arrow-icon"></i>
             </a>
 
-            <!-- 7. موقع العيادة على الخريطة -->
-            <a href="https://maps.app.goo.gl/cEuX9hHKDrtfQ1aN7" target="_blank" rel="noopener noreferrer" class="link-btn location-luxury">
+            <!-- 7. موقع العيادة (العنوان + الخريطة) -->
+            <button type="button" class="link-btn location-luxury" onclick="openLocationModal()">
                 <div class="btn-content">
                     <div class="icon-box"><i class="fas fa-location-dot"></i></div>
                     <div class="btn-meta">
-                        <span>موقع العيادة على الخريطة</span>
-                        <span class="btn-hint">فتح الاتجاهات في Google Maps</span>
+                        <span>موقع العيادة</span>
+                        <span class="btn-hint">العنوان بالتفصيل والخريطة</span>
                     </div>
                 </div>
                 <i class="fas fa-chevron-left arrow-icon"></i>
-            </a>
+            </button>
 
             <!-- 8. الدفع عبر شام كاش -->
             <button type="button" class="link-btn shamcash" onclick="openShamCash()">
@@ -539,8 +575,48 @@
         </div>
     </div>
 
+    <!-- نافذة موقع العيادة بالتفصيل -->
+    <div class="modal-overlay" id="locationModal" onclick="closeModalOnBg(event, 'locationModal')">
+        <div class="modal-card">
+            <button type="button" class="modal-close" onclick="closeLocationModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-title"><i class="fas fa-location-dot"></i> موقع العيادة</div>
+
+            <div class="address-card" id="clinicAddressText">
+                <div class="address-row">
+                    <i class="fas fa-city"></i>
+                    <div><strong>دمشق</strong> – أبو رمانة، الروضة</div>
+                </div>
+                <div class="address-row">
+                    <i class="fas fa-road"></i>
+                    <div>شارع زهير بن أبي سلمى (طريق النهر من دوار الروضة باتجاه دوار نوري باشا)</div>
+                </div>
+                <div class="address-row">
+                    <i class="fas fa-map-pin"></i>
+                    <div>قبل دوار نوري باشا، جانب مكتب المارديني للعقارات</div>
+                </div>
+                <div class="address-row">
+                    <i class="fas fa-building"></i>
+                    <div>فوق مركز ڤيرا (Vera) – طابق أرضي</div>
+                </div>
+                <div class="address-row">
+                    <i class="fas fa-user-doctor"></i>
+                    <div><strong>د. هيفاء بيطار</strong></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <a href="https://maps.app.goo.gl/9Mn71eKuT6e38XHUA" target="_blank" rel="noopener noreferrer" class="copy-btn">
+                    <i class="fas fa-map-location-dot"></i> فتح الموقع على Google Maps
+                </a>
+                <button type="button" class="download-btn" id="copyAddrBtn" onclick="copyClinicAddress()">
+                    <i class="fas fa-copy"></i> نسخ العنوان كاملاً
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- نافذة باركود شام كاش -->
-    <div class="modal-overlay" id="shamCashModal" onclick="closeModalOnBg(event)">
+    <div class="modal-overlay" id="shamCashModal" onclick="closeModalOnBg(event, 'shamCashModal')">
         <div class="modal-card">
             <button type="button" class="modal-close" onclick="closeShamCash()"><i class="fas fa-times"></i></button>
             <div class="modal-title">حساب شام كاش</div>
@@ -578,6 +654,14 @@
             if (splash) splash.classList.add('hide');
         }, 2000);
 
+        function openLocationModal() {
+            document.getElementById('locationModal').classList.add('active');
+        }
+
+        function closeLocationModal() {
+            document.getElementById('locationModal').classList.remove('active');
+        }
+
         function openShamCash() {
             document.getElementById('shamCashModal').classList.add('active');
         }
@@ -586,10 +670,21 @@
             document.getElementById('shamCashModal').classList.remove('active');
         }
 
-        function closeModalOnBg(e) {
-            if (e.target.id === 'shamCashModal') {
-                closeShamCash();
+        function closeModalOnBg(e, modalId) {
+            if (e.target.id === modalId) {
+                document.getElementById(modalId).classList.remove('active');
             }
+        }
+
+        function copyClinicAddress() {
+            const fullAddress = "دمشق - أبو رمانة - الروضة، شارع زهير بن أبي سلمى (طريق النهر من دوار الروضة باتجاه دوار نوري باشا)، قبل دوار نوري باشا، جانب مكتب المارديني للعقارات، فوق مركز ڤيرا vera، طابق أرضي - د. هيفاء بيطار";
+            navigator.clipboard.writeText(fullAddress).then(() => {
+                const btn = document.getElementById('copyAddrBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i> تم نسخ العنوان';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> نسخ العنوان كاملاً';
+                }, 2000);
+            });
         }
 
         function copyAddress() {
